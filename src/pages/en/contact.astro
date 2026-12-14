@@ -1,0 +1,22 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description="Write to the publisher of Notdienstpreise: report a price that has changed, a rule summed up wrongly, a question about the method, or embed the calculator on your site." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Contact</h1>
+    <p>One address, read every week: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We are not a trade firm and cannot send anyone: in an emergency, call a firm or your insurer.</p>
+    <h2>Reporting an error</h2>
+    <p>For a price, send the link of the source that has changed, or the calculator link, which holds only your choices. Please send no invoice with a name or address: we do not need it. The procedure is set out in the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>What we cannot do</h2>
+    <p>We recommend no firm, settle no dispute and give no legal advice on individual cases. The consumer advice centre (Verbraucherzentrale) of your federal state is there for that; in case of threats or usury, the police.</p>
+    <h2>Embedding the calculator</h2>
+    <p>Expat groups, letting agents, local media: the calculator can be embedded for free with an iframe. The code is on <a href={route('widget', lang)}>Embed the calculator</a>.</p>
+    <h2>Publisher</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} is responsible for the content of Notdienstpreise; full details are in the <a href={route('terms', lang)}>legal notice</a>. Updated: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

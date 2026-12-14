@@ -1,0 +1,12 @@
+---
+/** Weiche zum Hauptwerkzeug einer Seite (src/content: `tool` und `outil`). */
+import PrixTool from './PrixTool';
+import DevisTool from './DevisTool';
+import type { Tool } from '../../lib/guide-types';
+import { route } from '../../i18n/routes';
+interface Props { tool: Tool; lang: 'de' | 'en'; id: string; opts?: Record<string, unknown>; methodHref?: string }
+const { tool, lang, id, opts = {}, methodHref } = Astro.props;
+const o = opts as any;
+---
+{tool === 'prix' && <PrixTool client:load lang={lang} id={id} methodHref={methodHref} recoursHref={`${route('notdienst-abzocke', lang)}#recours`} {...o} />}
+{tool === 'devis' && <DevisTool client:load lang={lang} id={id} methodHref={methodHref} {...o} />}

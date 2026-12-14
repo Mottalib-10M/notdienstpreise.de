@@ -1,0 +1,90 @@
+---
+/**
+ * Rendu d'un guide ou d'une page outil défini dans `src/content/`. Ordre (RECETTE §9.3, §21) :
+ * H1 et chapeau ; page outil : l'outil, puis le bloc citable replié ; guide : le bloc citable, puis
+ * le mini-simulateur, puis le corps. FAQ, pages associées, sources et encart auteur viennent du
+ * PageLayout, avec la FAQ affichée et balisée depuis la même liste (§7).
+ */
+import PageLayout from '../layouts/PageLayout.astro';
+import MiniSim from './calc/MiniSim';
+import Clamp from './Clamp.astro';
+import Outil from './ps/Outil.astro';
+import { route, ROUTES, type Locale } from '../i18n/routes';
+import { label } from '../i18n/nav';
+import { t } from '../i18n/ui';
+import { pageById } from '../lib/guides';
+import { helpers } from '../lib/helpers';
+import { P } from '../lib/engine/params';
+import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
+import { AUTHOR_NAME } from '../data/site-config';
+import type { PageDef } from '../lib/guide-types';
+interface Props { page: PageDef; lang: Locale }
+const { page, lang } = Astro.props;
+const x = page[lang];
+const ui = t(lang);
+const path = route(page.id, lang);
+const H = helpers(lang);
+// Ordre d'affichage : résumé, corps, FAQ (la première mention d'un site de prix porte sa précision).
+const resume = x.resume(H);
+const parts = x.body(H).split(/<!--mini:([A-Za-z0-9_]+)-->/);
+const faqs = x.faqs(H);
+const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }])];
+if (page.tool) jsonLd.push(webApplicationSchema({ name: x.h1, description: x.description, path, lang }));
+if (faqs.length) jsonLd.push(faqSchema(faqs, lang));
+const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map((id) => ({ href: route(id, lang), name: label(id, lang), description: pageById(id)?.[lang].card ?? '' }));
+const sources = page.sources.map((k) => ({ name: P.sources[k].label[lang], url: P.sources[k].url }));
+const methodHref = route('method', lang);
+/** Cible du bouton des mini-simulateurs : le calculateur de l'accueil, sauf indication de la page. */
+const cible = page.miniHref ?? 'home';
+const miniHref = ROUTES.some((r) => r.id === cible) && cible !== page.id ? route(cible, lang) : undefined;
+---
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]}>
+  <article>
+    <header class="mb-4">
+      <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
+      <p class="mt-2 text-base text-navy-700 sm:text-lg">{typeof x.intro === 'function' ? x.intro(H) : x.intro}</p>
+      {x.raccourcis && (
+        <div class="mt-3 grid grid-cols-2 gap-2">
+          {x.raccourcis.map((r) => <a href={r.href} class="flex min-h-12 items-center justify-center rounded-lg border-2 border-accent-600 bg-white px-3 py-2 text-center text-base font-semibold text-accent-700 no-underline hover:bg-accent-50">{r.label}</a>)}
+        </div>
+      )}
+    </header>
+    {page.tool ? (
+      <>
+        {/* Testeurs naïfs 2026-11-23 : le prix doit tenir dans le premier écran ; le résumé passe sous l'outil. */}
+        {x.raccourcis ? (
+          /* Page arnaque (testeurs, manche 8) : l'outil replié ; « Il est devant moi » l'ouvre, « J'ai déjà payé » va aux recours. */
+          <details id="outil" data-outil class="mb-4 scroll-mt-24">
+            {/* Testeurs plombier 2026-11-23 : pas de 3e bouton en double ; « Er steht vor mir » ouvre ce bloc. */}
+            <summary class="sr-only">{lang === 'de' ? 'Er steht vor mir: Hinweise und Preis' : 'They are here: tips and price'}</summary>
+            {/* Testeurs plombier 2026-11-23 : d'abord trois consignes sur place, puis l'outil. */}
+            <ol class="mt-3 grid list-inside list-decimal gap-1 rounded-lg border border-navy-200 px-3 py-2 text-base text-navy-900 sm:grid-cols-3 sm:gap-4 sm:text-sm" data-devant>
+              {(lang === 'de'
+                ? ['Keine Arbeit ohne schriftlichen Gesamtpreis: auf Papier oder per SMS.', 'Tippen Sie seinen Preis unten ein: Sie sehen sofort, ob er zu hoch ist.', 'Per Karte zahlen statt bar, und nicht unter Druck: Sie dürfen ihn wegschicken.']
+                : ['No work without a written total price: on paper or by text message.', 'Type their price below: you see at once whether it is too high.', 'Pay by card, not cash, and not under pressure: you may send them away.']).map((s) => <li>{s}</li>)}
+            </ol>
+            <div class="mt-3"><Outil tool={page.tool} lang={lang} id={`outil-${page.id}`} opts={page.outil} methodHref={methodHref} /></div>
+          </details>
+        ) : (
+          <div id="outil" data-outil class="mb-4 scroll-mt-24">
+            <Outil tool={page.tool} lang={lang} id={`outil-${page.id}`} opts={page.outil} methodHref={methodHref} />
+          </div>
+        )}
+        {x.raccourcis && <script is:inline set:html={`(function(){var d=document.getElementById('outil');if(!d||d.tagName!=='DETAILS')return;var o=function(){d.open=true;};document.querySelectorAll('a[href="#outil"]').forEach(function(a){a.addEventListener('click',o);});if(location.hash==='#outil')o();})();`} />}
+        {x.sousOutil && <div class="prose prose-slate mb-4 max-w-none"><Fragment set:html={x.sousOutil(H)} /></div>}
+        <p class="mb-2 mt-6 border-t border-navy-200 pt-4 text-base font-medium text-navy-900">{lang === 'de' ? 'Das Wichtigste steht oben. Ab hier: zum Nachlesen.' : 'The essentials are above. What follows: for further reading.'}</p>
+        <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={1} class="mb-3" />
+        <p class="mb-10 text-sm text-navy-700">{lang === 'de' ? 'Herausgegeben von' : 'Site published by'} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>{lang === 'de' ? ' (das Unternehmen, das diese Website betreibt), unabhängig, ohne Verbindung zu einem Handwerksbetrieb.' : ' (the company that runs this site), an independent publisher with no link to any trade firm.'} · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a></p>
+      </>
+    ) : (
+      <>
+        <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} class="mb-3" />
+        {page.mini && <MiniSim client:load spacing="mb-4 mt-3" kind={page.mini} lang={lang} href={miniHref} />}
+        <p class="mb-8 text-sm text-navy-700">{lang === 'de' ? 'Herausgegeben von' : 'Site published by'} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>{lang === 'de' ? ' (das Unternehmen, das diese Website betreibt), unabhängig, ohne Verbindung zu einem Handwerksbetrieb.' : ' (the company that runs this site), an independent publisher with no link to any trade firm.'} · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={methodHref} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
+      </>
+    )}
+    <div class="prose prose-slate max-w-none">
+      {parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <div class="mini-bloc"><MiniSim client:load kind={p} lang={lang} href={miniHref} /></div>)}
+    </div>
+  </article>
+</PageLayout>

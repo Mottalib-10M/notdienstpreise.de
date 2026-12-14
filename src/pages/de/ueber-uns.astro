@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'de';
+---
+<PageLayout title="Notdienstpreise: wer hinter dem unabhängigen Rechner steht" description="Wer Notdienstpreise herausgibt, warum es einen neutralen Rechner für Schlüsseldienst, Rohrreinigung und Klempner gibt, woher die Preise kommen, Fehler melden." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Start', path: route('home', lang) }, { name: 'Über uns', path: route('about', lang) }])]} breadcrumbs={[{ label: 'Über uns' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Über Notdienstpreise</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>Notdienstpreise wird von Radif Partners herausgegeben. Die Website beantwortet die Frage, die man sich vor der verschlossenen Tür oder neben dem übergelaufenen Abfluss stellt, das Handy in der Hand: was darf dieser Einsatz kosten, und ab welchem Betrag sage ich Nein?</p>
+    <h2>Warum es diese Website gibt</h2>
+    <p>Zu dieser Frage zeigt die Suche vor allem Branchenverzeichnisse voller Telefonnummern, Plattformen, die erst Ihre Kontaktdaten wollen, und Ratgeber, deren Spannen sich widersprechen: für dieselbe verstopfte Toilette 80 Euro hier, 300 Euro dort. Kaum einer sagt, woher die Zahl stammt und zu welcher Uhrzeit sie gilt. Wir sammeln die veröffentlichten Preise, datieren und zitieren sie und machen daraus eine Spanne und eine Warnschwelle, ohne etwas von Ihnen zu verlangen.</p>
+    <h2>Woher die Zahlen kommen</h2>
+    <p>Die Preise stammen vom ADAC, von den Verbraucherzentralen und aus einem Preisportal, gelesen am {displayDate(P.retrieved_at, 'de-DE')} und auf jeder Seite zitiert; das regionale Preisniveau aus dem Regionalen Preisindex von IW und BBSR; die Regeln zu Wucher, Rechnung, Steuer und Mietrecht aus den Gesetzestexten. Die Rechnung steht in der <a href={route('method', lang)}>Methode</a>.</p>
+    <h2>Was wir nicht sind</h2>
+    <p>Radif Partners ist kein Schlüsseldienst, kein Sanitärbetrieb, keine Vermittlungsplattform und keine Behörde. Wir verkaufen keinen Einsatz, geben keine Kontaktdaten weiter und erhalten keine Provision. Unsere Schätzungen sind keine Tarife: verbindlich ist nur der Preis, den der Betrieb Ihnen vorher nennt.</p>
+    <h2>Finanzierung und Daten</h2><p>Die Website ist kostenlos und ohne Anmeldung. Die Rechnung läuft in Ihrem Browser: nichts, was Sie eingeben, wird gesendet. Sollte hier je Werbung erscheinen, dann nie über dem Rechner und nie als Empfehlung eines Betriebs.</p>
+    <h2>Auf Englisch</h2><p>Jede Seite gibt es auch auf Englisch, für Zugezogene und Gäste, die in Deutschland vor einer verschlossenen Tür stehen und weder Zuschläge noch Wucherregeln kennen.</p>
+    <h2>Schreiben Sie uns</h2><p>Ein veröffentlichter Preis hat sich geändert, eine Rechnung liegt weit über der Schwelle, eine Regel ist falsch zusammengefasst: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Siehe auch die <a href={route('editorial', lang)}>Redaktionsgrundsätze</a> und das <a href={route('terms', lang)}>Impressum</a>.</p>
+    <p class="text-sm text-navy-700">Preise gelesen am <time datetime={P.retrieved_at}>{displayDate(P.retrieved_at, 'de-DE')}</time>.</p>
+  </div>
+</PageLayout>

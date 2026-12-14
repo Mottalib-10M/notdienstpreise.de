@@ -1,0 +1,164 @@
+{
+  "_lisezmoi": "Alles, was der Rechner anwendet, steht hier (RECETTE §4). Es gibt keine amtliche Gebührenordnung für Schlüsseldienst, Rohrreinigung oder Klempner: die Preise sind frei. Die Spannen unten sind VERÖFFENTLICHTE Preise (ADAC, Verbraucherzentralen, Preisportale), am angegebenen Tag auf der zitierten Seite gelesen; die Website zeigt sie immer als Schätzung. Rechtsregeln (Wucher, Rechnung, Steuerermäßigung, Mietrecht) stammen aus Gesetzestexten auf gesetze-im-internet.de. Jeder Preis trägt seine Quelle (Schlüssel in « sources »).",
+  "year": 2026,
+  "retrieved_at": "2026-11-23",
+  "valid_from": "2026-11-23",
+  "valid_to": "2027-05-31",
+  "arrondi_eur": 5,
+  "marge_refus": 0.1,
+  "_marge_refus": "Ablehnen über: höchster veröffentlichter Preis + 10 % (redaktionelle Toleranz), dann dieselben Faktoren für Uhrzeit und Stadt wie der übliche Preis. Material wird nicht mit dem Zuschlag multipliziert (Verbraucherzentrale: Zuschlag nur auf Lohn und Anfahrt).",
+  "gewerke": {
+    "schluessel": { "de": "Schlüsseldienst", "en": "Locksmith" },
+    "rohr": { "de": "Rohrreinigung", "en": "Drain cleaning" },
+    "klempner": { "de": "Klempner", "en": "Plumber" }
+  },
+  "interventions": {
+    "tuer_zugefallen": {
+      "gewerk": "schluessel",
+      "label": { "de": "Türöffnung, Tür nur zugefallen (nicht abgeschlossen)", "en": "Door opening, door only pulled shut (not locked)" },
+      "court": { "de": "Tür zugefallen", "en": "Door pulled shut" },
+      "prix": [{ "src": "adacSchluessel", "min": 80, "max": 150 }],
+      "_note": "ADAC, Tabelle Stand Juni 2026: einfache Türöffnung werktags tagsüber 80–150 €, inkl. Anfahrt und 15–30 Minuten Arbeit. Gegenprobe VZ Hamburg (Stand 25.01.2024): 100 € tagsüber, 180 € nachts/Wochenende « gerade noch angemessen »."
+    },
+    "tuer_abgeschlossen": {
+      "gewerk": "schluessel",
+      "label": { "de": "Türöffnung, Tür abgeschlossen oder Sicherheitstür", "en": "Door opening, door locked or security door" },
+      "court": { "de": "Tür abgeschlossen", "en": "Door locked" },
+      "prix": [{ "src": "adacSchluessel", "min": 200, "max": 400 }],
+      "material_max": 200,
+      "estimation": true,
+      "_note": "ADAC: « Sicherheitstür / abgeschlossene Tür: ab 200 € ». Obergrenze 400 € = SCHÄTZUNG: höchster ADAC-Preis einer Türöffnung (150 €) + höchster ADAC-Preis eines neuen Zylinders mit Einbau (250 €, adacSchloss), für den Fall, dass der Zylinder aufgebohrt werden muss. Material bis 200 € (Sicherheitszylinder, adacSchloss) ohne Zuschlag."
+    },
+    "zylinder": {
+      "gewerk": "schluessel",
+      "label": { "de": "Schließzylinder tauschen (neuer Zylinder mit Einbau)", "en": "Lock cylinder replaced (new cylinder, fitted)" },
+      "court": { "de": "Zylinder tauschen", "en": "Cylinder replaced" },
+      "prix": [{ "src": "adacSchloss", "min": 60, "max": 250 }],
+      "material_min": 15,
+      "material_max": 200,
+      "_note": "ADAC (28.10.2026): Profilzylinder vom Fachmann gewechselt etwa 60 bis 250 €; Material 15–30 € (einfach) bis 80–200 € (Sicherheitszylinder), Arbeit 30–80 € zzgl. Anfahrt."
+    },
+    "waschbecken": {
+      "gewerk": "rohr",
+      "label": { "de": "Waschbecken, Dusche oder Spüle verstopft", "en": "Sink, shower or kitchen sink blocked" },
+      "court": { "de": "Waschbecken verstopft", "en": "Sink blocked" },
+      "prix": [{ "src": "trustlocalRohr", "min": 80, "max": 200 }],
+      "_note": "trustlocal (aktualisiert 31.08.2026): einfache Verstopfung Waschbecken oder Dusche 80–200 €, meist pauschal."
+    },
+    "toilette": {
+      "gewerk": "rohr",
+      "label": { "de": "Toilette verstopft", "en": "Toilet blocked" },
+      "court": { "de": "Toilette verstopft", "en": "Toilet blocked" },
+      "prix": [{ "src": "trustlocalRohr", "min": 80, "max": 250 }, { "src": "adacToilette", "min": 250, "max": 300 }],
+      "_note": "trustlocal: einfache Verstopfung Toilette 80–250 €. ADAC (13.07.2026): reguläre Rohrreinigung 250–300 € (Beispielwerte, « können abweichen und höher ausfallen »)."
+    },
+    "hauptleitung": {
+      "gewerk": "rohr",
+      "label": { "de": "Mehrere Abflüsse oder Wasser drückt hoch (Kamera und Hochdruck)", "en": "Several drains blocked or water coming back up (camera and high pressure)" },
+      "court": { "de": "Mehrere Abflüsse, Wasser kommt hoch", "en": "Several drains, water coming up" },
+      "prix": [{ "src": "trustlocalRohr", "min": 300, "max": 600 }],
+      "_note": "trustlocal: Kamerainspektion mit Hochdruckreinigung 300–600 €."
+    },
+    "rohrbruch": {
+      "gewerk": "klempner",
+      "label": { "de": "Rohrbruch: Leck provisorisch abdichten", "en": "Burst pipe: leak temporarily sealed" },
+      "court": { "de": "Rohr geplatzt", "en": "Burst pipe" },
+      "prix": [{ "src": "adacRohrbruch", "min": 200, "max": 500 }],
+      "_note": "ADAC (20.04.2026): « Provisorische Abdichtung: 200 bis 500 Euro »."
+    },
+    "rohr_undicht": {
+      "gewerk": "klempner",
+      "label": { "de": "Rohr undicht oder tropft: einfache Reparatur", "en": "Leaking or dripping pipe: simple repair" },
+      "court": { "de": "Rohr tropft", "en": "Pipe dripping" },
+      "prix": [{ "src": "adacRohrbruch", "min": 150, "max": 500 }],
+      "_note": "ADAC (20.04.2026): « Einfache Rohrreparatur: 150 bis 500 Euro »."
+    },
+    "kleinreparatur": {
+      "gewerk": "klempner",
+      "label": { "de": "Kleine Reparatur, etwa 1 Stunde: Wasserhahn, Spülkasten, Ventil", "en": "Small repair, about 1 hour: tap, cistern, valve" },
+      "court": { "de": "Wasserhahn oder Spülkasten", "en": "Tap or cistern" },
+      "prix": [{ "src": "adacRohrbruch", "min": 110, "max": 200 }],
+      "estimation": true,
+      "_note": "SCHÄTZUNG, aus zwei ADAC-Angaben zusammengesetzt: Anfahrtspauschale seriöser Betriebe 30–80 € (adacElektriker, 30.06.2026) + 1 Stunde Sofort-Reparatur 80–120 € (adacRohrbruch). 30 + 80 = 110, 80 + 120 = 200."
+    }
+  },
+  "horaires": {
+    "_note": "Zuschläge außerhalb der normalen Arbeitszeit: 50 bis 100 % auf den Tagespreis (ADAC Elektriker-Notdienst 30.06.2026: « Nachts und an Feiertagen … 50 bis 100 Prozent »; trustlocal: 50 bis 100 % abends, nachts, am Wochenende und an Feiertagen; Verbraucherzentrale: 50 % nachts vertretbar, bis 100 % an Sonn- und Feiertagen noch zulässig). Abends und samstags: das untere Ende (+50 %). Nachts, Sonn- und Feiertag: +50 % bis +100 %. Zeitfenster nach ADAC: werktags tagsüber 8–18 Uhr.",
+    "creneaux": {
+      "tag": { "bas": 1, "haut": 1 },
+      "abends": { "bas": 1.5, "haut": 1.5 },
+      "nachts": { "bas": 1.5, "haut": 2 },
+      "sonntag": { "bas": 1.5, "haut": 2 }
+    },
+    "heures": { "debut_jour": 8, "fin_jour": 18, "debut_nuit": 22 },
+    "sources": ["adacElektriker", "trustlocalRohr", "vzRohr"]
+  },
+  "zones": {
+    "_note": "Regionaler Preisindex von IW und BBSR für 2024 (IW-Kurzbericht 93/2025, 14.11.2025): Preisniveau der sieben größten Städte rund 11 % über dem Bundesdurchschnitt; Stadt München knapp 24 % darüber; dünn besiedelte ländliche Kreise 5 % darunter. Faktor 1,11 für die Top-7-Städte, 1 sonst. SCHÄTZUNG: der Index misst alle Verbraucherpreise, nicht Handwerkerpreise.",
+    "top7": 1.11,
+    "autre": 1,
+    "muenchen_index": 1.24,
+    "land_index": 0.95
+  },
+  "wucher": {
+    "_note": "LG Essen, 08.10.2019, 15 S 263/18: Vertrag sittenwidrig, Preis mehr als das Dreifache des Durchschnittspreises (zitiert von der Verbraucherzentrale Hamburg). Wir zeigen « dreimal die Mitte des üblichen Preises » als Bereich, in dem Gerichte solche Verträge gekippt haben, nicht als feste Grenze.",
+    "facteur": 3,
+    "jugements": [
+      { "id": "essen", "gericht": "LG Essen", "datum": "2019-10-08", "az": "15 S 263/18", "de": "Vertrag nichtig, Preis über dem Dreifachen des Durchschnittspreises", "en": "contract void, price above three times the average price" },
+      { "id": "bergisch", "gericht": "AG Bergisch Gladbach", "datum": "2013-12-16", "az": "68 C 404/13", "de": "Vertrag nichtig, Kosten fast 200 % über dem Durchschnittspreis", "en": "contract void, costs almost 200% above the average price" },
+      { "id": "altona", "gericht": "AG Hamburg-Altona", "datum": "2010-06-28", "az": "316 C 340/09", "de": "520 € verlangt, laut Gutachten 200 € angemessen: Wucher", "en": "€520 charged, €200 reasonable according to an expert: usury" },
+      { "id": "frankfurt", "gericht": "AG Frankfurt am Main", "datum": "2006-02-23", "az": "31 C 3075/05-44", "de": "718 € verlangt, laut Gutachten 278 € angemessen: sittenwidrig", "en": "€718 charged, €278 reasonable according to an expert: void" },
+      { "id": "muenchen", "gericht": "AG München", "datum": "2004-08-27", "az": "141 C 27160/03", "de": "180,96 € für drei Minuten Öffnen, 40 bis 50 € angemessen, rund 140 € zurück", "en": "€180.96 for a three-minute opening, €40 to €50 reasonable, about €140 refunded" },
+      { "id": "bgh", "gericht": "BGH", "datum": "2020-01-16", "az": "1 StR 113/19", "de": "Ausgesperrt sein ist schon eine Zwangslage im Sinne des Wuchers", "en": "Being locked out is already a predicament in the sense of usury" }
+    ],
+    "sources": ["vzhh", "bgh", "stgb291", "bgb138"]
+  },
+  "references": {
+    "_note": "Vergleichswerte, nicht im Rechner verwendet.",
+    "vzhh_tag": 100,
+    "vzhh_nacht": 180,
+    "adac_schluessel_nacht": [150, 250],
+    "trustlocal_notdienst_einfach": [150, 300],
+    "adac_sanitaer_wochenende_anfahrt": [150, 300],
+    "adac_stundensatz": [80, 120],
+    "adac_anfahrt": [30, 80],
+    "adac_anfahrt_warnung": 150,
+    "adac_schutzbrief_max": 500,
+    "adac_premium_schluessel_max": 300,
+    "lockpreis": 19,
+    "steuer_35a_satz": 0.2,
+    "steuer_35a_max": 1200
+  },
+  "devis": {
+    "_note": "Prüfliste vor dem Einsatz und für die Rechnung, aus den Ratschlägen von ADAC und Verbraucherzentralen und aus § 3 PAngV (Gesamtpreis), § 14 UStG (Rechnung) und § 35a EStG (Zahlung aufs Konto).",
+    "mentions": [
+      { "id": "gesamtpreis", "de": "Gesamtpreis in Euro genannt, mit Mehrwertsteuer und Anfahrt", "en": "Total price stated in euros, including VAT and call-out" },
+      { "id": "zuschlag", "de": "Zuschlag für abends, nachts oder Sonntag in Euro genannt", "en": "Evening, night or Sunday surcharge stated in euros" },
+      { "id": "firma", "de": "Firmenname und Anschrift genannt, nicht nur eine Handynummer", "en": "Company name and address given, not just a mobile number" },
+      { "id": "anfahrt", "de": "Anfahrt aus Ihrem Ort, nicht aus einer anderen Stadt", "en": "Call-out from your own town, not from another city" },
+      { "id": "kein_bohren", "de": "Nichts wird aufgebohrt oder ausgetauscht, ohne dass Sie Ja sagen", "en": "Nothing is drilled out or replaced unless you say yes" },
+      { "id": "zahlung", "de": "Zahlung per Karte oder Überweisung möglich, bar nur wenn vorher vereinbart", "en": "Card or bank transfer accepted, cash only if agreed in advance" },
+      { "id": "rechnung", "de": "Rechnung mit Einzelposten: Arbeitszeit, Anfahrt, Material, Zuschlag", "en": "Itemised invoice: labour, call-out, materials, surcharge" }
+    ]
+  },
+  "sources": {
+    "adacSchluessel": { "url": "https://www.adac.de/der-adac/ueber-uns-se/zuhause/schluesseldienst-kosten/", "label": { "de": "ADAC — Schlüsseldienst-Kosten: Was eine Türöffnung wirklich kostet (Preistabelle Stand Juni 2026)", "en": "ADAC — Locksmith costs: what a door opening really costs (price table as of June 2026)" }, "published": "2026-11-05" },
+    "adacSchloss": { "url": "https://www.adac.de/der-adac/ueber-uns-se/zuhause/tuerschloss-haustuer-wechseln-kosten/", "label": { "de": "ADAC — Türschloss der Haustür wechseln: Kosten und Tipps", "en": "ADAC — Replacing the front-door lock: costs and tips" }, "published": "2026-10-28" },
+    "adacToilette": { "url": "https://www.adac.de/der-adac/ueber-uns-se/zuhause/toilette-verstopft-rohrreinigung/", "label": { "de": "ADAC — Toilette verstopft: selbst lösen oder Rohrreinigung rufen?", "en": "ADAC — Blocked toilet: fix it yourself or call drain cleaning?" }, "published": "2026-07-13" },
+    "adacRohrMfh": { "url": "https://www.adac.de/der-adac/ueber-uns-se/zuhause/rohrverstopfung-im-mehrfamilienhaus-wer-zahlt/", "label": { "de": "ADAC — Wer zahlt bei Rohrverstopfung im Mehrfamilienhaus?", "en": "ADAC — Who pays for a blocked pipe in an apartment building?" }, "published": "2026-07-09" },
+    "adacRohrbruch": { "url": "https://www.adac.de/rund-ums-haus/wohnen/haushalt/wasserrohrbruch/", "label": { "de": "ADAC — Wasserrohrbruch: Was tun und welche Versicherung zahlt?", "en": "ADAC — Burst water pipe: what to do and which insurance pays" }, "published": "2026-04-20" },
+    "adacElektriker": { "url": "https://www.adac.de/der-adac/ueber-uns-se/zuhause/elektriker-notdienst-kosten/", "label": { "de": "ADAC — Elektriker-Notdienst: Kosten nachts und am Wochenende (Zuschläge und Anfahrt)", "en": "ADAC — Emergency electrician: costs at night and at weekends (surcharges and call-out)" }, "published": "2026-06-30" },
+    "trustlocalRohr": { "url": "https://trustlocal.de/kosten/rohrreinigung-kosten/", "label": { "de": "trustlocal — Rohrreinigung Kosten 2026 (Preisportal)", "en": "trustlocal — Drain cleaning costs 2026 (price portal)" }, "published": "2026-08-31" },
+    "vzSchluessel": { "url": "https://www.verbraucherzentrale.de/wissen/vertraege-reklamation/kundenrechte/schluesseldienste-so-schuetzen-sie-sich-vor-ueberzogen-hohen-rechnungen-6687", "label": { "de": "Verbraucherzentrale — Schlüsseldienste: So schützen Sie sich vor überzogen hohen Rechnungen", "en": "Verbraucherzentrale (consumer advice centre) — Locksmiths: protecting yourself from excessive bills" }, "published": "2026-01-21" },
+    "vzRohr": { "url": "https://www.verbraucherzentrale.de/wissen/umwelt-haushalt/wohnen/rohrreinigungsunternehmen-6690", "label": { "de": "Verbraucherzentrale — Rohrreinigungsunternehmen: Wenn der Abfluss teuer wird", "en": "Verbraucherzentrale (consumer advice centre) — Drain-cleaning firms" }, "published": "2023-03-08" },
+    "vzhh": { "url": "https://www.vzhh.de/themen/einkauf-reise-freizeit/schluesseldienst/ausgesperrt-abgezockt-vom-schluesseldienst", "label": { "de": "Verbraucherzentrale Hamburg — Ausgesperrt und abgezockt vom Schlüsseldienst", "en": "Hamburg consumer advice centre — Locked out and ripped off by the locksmith" }, "published": "2024-01-25" },
+    "iwRpi": { "url": "https://www.iwkoeln.de/fileadmin/user_upload/Studien/Kurzberichte/PDF/2025/IW-Kurzbericht_2025-Regionale-Preisunterschiede.pdf", "label": { "de": "IW Köln mit BBSR — Regionaler Preisindex, IW-Kurzbericht Nr. 93/2025", "en": "IW Köln with BBSR — Regional price index, IW short report no. 93/2025" }, "published": "2025-11-14" },
+    "bgh": { "url": "https://www.hrr-strafrecht.de/hrr/1/19/1-113-19-1.pdf", "label": { "de": "BGH, Urteil vom 16.01.2020, 1 StR 113/19 (Wucher durch Schlüsselnotdienst), Volltext bei HRRS", "en": "Federal Court of Justice, judgment of 16 Jan 2020, 1 StR 113/19 (usury by an emergency locksmith), full text at HRRS" }, "published": "2020-01-16", "official": true },
+    "stgb291": { "url": "https://www.gesetze-im-internet.de/stgb/__291.html", "label": { "de": "§ 291 StGB — Wucher", "en": "Section 291 of the Criminal Code (StGB) — usury" }, "official": true },
+    "bgb138": { "url": "https://www.gesetze-im-internet.de/bgb/__138.html", "label": { "de": "§ 138 BGB — Sittenwidriges Rechtsgeschäft; Wucher", "en": "Section 138 of the Civil Code (BGB) — transactions contrary to public policy; usury" }, "official": true },
+    "bgb535": { "url": "https://www.gesetze-im-internet.de/bgb/__535.html", "label": { "de": "§ 535 BGB — Pflichten des Vermieters (Instandhaltung)", "en": "Section 535 of the Civil Code (BGB) — landlord's duties (upkeep)" }, "official": true },
+    "pangv3": { "url": "https://www.gesetze-im-internet.de/pangv_2022/__3.html", "label": { "de": "§ 3 Preisangabenverordnung — Pflicht zur Angabe des Gesamtpreises", "en": "Section 3 of the Price Indication Ordinance (PAngV) — duty to state the total price" }, "official": true },
+    "ustg14": { "url": "https://www.gesetze-im-internet.de/ustg_1980/__14.html", "label": { "de": "§ 14 UStG — Ausstellung von Rechnungen", "en": "Section 14 of the VAT Act (UStG) — issuing invoices" }, "official": true },
+    "estg35a": { "url": "https://www.gesetze-im-internet.de/estg/__35a.html", "label": { "de": "§ 35a EStG — Steuerermäßigung für Handwerkerleistungen", "en": "Section 35a of the Income Tax Act (EStG) — tax reduction for tradesmen's work" }, "official": true }
+  }
+}

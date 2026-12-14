@@ -1,0 +1,20 @@
+{
+ "accent": "#0E6B5C",
+ "symbol": "N",
+ "variants": [
+  {
+   "file": "og-de.png",
+   "title": "Notdienst-Preise 2026\nder faire Preis,\nvor oder nach dem Anruf",
+   "subtitle": "Schlüsseldienst · Rohrreinigung · Klempner · nachts und sonntags · 12 Städte",
+   "badge": "Preise von ADAC und Verbraucherzentrale, datiert",
+   "brand": "Notdienstpreise"
+  },
+  {
+   "file": "og-en.png",
+   "title": "Emergency prices 2026\nthe fair price,\nbefore or after you call",
+   "subtitle": "Locksmith · Drain cleaning · Plumber · night and Sunday · 12 cities",
+   "badge": "ADAC and consumer-centre prices, dated",
+   "brand": "Notdienstpreise"
+  }
+ ]
+}

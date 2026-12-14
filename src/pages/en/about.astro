@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'en';
+---
+<PageLayout title="Notdienstpreise: who is behind the independent calculator" description="Who publishes Notdienstpreise, why a neutral calculator for German locksmiths, drain cleaning and plumbers exists, where the prices come from, reporting errors." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About Notdienstpreise</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>Notdienstpreise is published by Radif Partners. It answers the question you ask yourself outside a locked door or next to an overflowing drain, phone in hand: what should this call-out cost, and at what amount do I say no?</p>
+    <h2>Why this site exists</h2>
+    <p>Search for it and you mostly get business directories full of phone numbers, platforms that want your contact details first, and guides whose ranges contradict each other: 80 euros here and 300 there for the same blocked toilet. Hardly any of them say where the figure comes from or what time of day it applies to. We collect the published prices, date and cite them, and turn them into a range and an alert threshold, without asking you for anything.</p>
+    <h2>Where the figures come from</h2>
+    <p>Prices come from ADAC, the German consumer advice centres and a price portal, read on {displayDate(P.retrieved_at, 'en-GB')} and cited on every page; the regional price level from the IW/BBSR regional price index; the rules on usury, invoices, tax and tenancy from the statutes themselves. The calculation is set out in the <a href={route('method', lang)}>method</a>.</p>
+    <h2>What we are not</h2>
+    <p>Radif Partners is not a locksmith, not a plumbing firm, not a booking platform and not a public authority. We sell no call-out, pass on no contact details and take no commission. Our estimates are not rates: only the price the firm states beforehand binds it.</p>
+    <h2>Funding and data</h2><p>The site is free and needs no sign-up. The calculation runs in your browser: nothing you type is sent. Should advertising ever appear here, it will never sit above the calculator or be presented as a recommendation of a firm.</p>
+    <h2>Why in English too</h2><p>Every page exists in English, for newcomers and visitors stuck outside a door in Germany who know neither the surcharges nor the usury rules.</p>
+    <h2>Write to us</h2><p>A published price has changed, a bill is far above the threshold, a rule is summed up wrongly: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also the <a href={route('editorial', lang)}>editorial policy</a> and the <a href={route('terms', lang)}>legal notice</a>.</p>
+    <p class="text-sm text-navy-700">Prices read on <time datetime={P.retrieved_at}>{displayDate(P.retrieved_at, 'en-GB')}</time>.</p>
+  </div>
+</PageLayout>

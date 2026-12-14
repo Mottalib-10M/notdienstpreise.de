@@ -1,0 +1,98 @@
+---
+/** Methode und Quellen (Vertrauensseite, RECETTE §8.2): veröffentlichte Preise, Mediane, Schwelle, Zuschläge, Zone, Wucher, Tests, Grenzen. */
+import PageLayout from '../layouts/PageLayout.astro';
+import { route, type Locale } from '../i18n/routes';
+import { P } from '../lib/engine/params';
+import * as M from '../lib/engine/index';
+import { PROBLEME } from './ps/PrixTool';
+import { formatMoney, displayDate } from '../lib/format';
+import { breadcrumbSchema, webPageSchema } from '../lib/seo';
+import { CONTACT_EMAIL } from '../data/site-config';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const de = lang === 'de';
+const tag = de ? 'de-DE' : 'en-GB';
+const $ = (n: number) => formatMoney(n, 0, lang);
+const $c = (n: number) => formatMoney(n, Number.isInteger(n) ? 0 : 2, lang);
+const d = (iso: string) => displayDate(iso, tag);
+const title = de ? 'Notdienst-Preise schätzen: unsere Methode und Quellen' : 'Method: how we estimate German emergency trade prices';
+const description = de ? 'Unsere Methode: veröffentlichte Preise mit Datum, Mediane, Ablehnschwelle, Zuschläge nach Uhrzeit, Faktor der sieben größten Städte, Wucher-Bereich, Tests.' : 'How the calculator works: dated published prices, medians, the refuse threshold, time-of-day surcharges, the big-city factor, the usury range and tests.';
+const h1 = de ? 'Methode und Quellen' : 'Method and sources';
+const path = route('method', lang);
+const sources = Object.values(P.sources);
+const tz = M.estimer('tuer_zugefallen'), tzn = M.estimer('tuer_zugefallen', 'nachts'), tzb = M.estimer('tuer_zugefallen', 'tag', 'top7');
+const wc = M.estimer('toilette'), zy = M.estimer('zylinder', 'nachts');
+const st = M.etapesSeuil('tuer_zugefallen', 'nachts', 'top7');
+const rows = M.INTERVENTIONS.map((id) => ({ id, e: M.estimer(id), n: M.publies(id).length }));
+const Z = P.horaires.creneaux;
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: de ? 'Start' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  {de ? (
+  <div class="prose prose-slate max-w-none">
+    <p>Für Schlüsseldienst, Rohrreinigung und Klempner gibt es keine amtliche Gebührenordnung: die Preise sind frei. Unser Rechner sagt deshalb nicht „den“ Preis, sondern was nach veröffentlichten Preisen üblich ist und was nicht mehr. Alle Werte stehen in einer einzigen Datei, <code>src/data/params-2026.json</code>, geprüft am {d(P.retrieved_at)}; keine Seite tippt eine Zahl von Hand.</p>
+    <h2>1. Veröffentlichte Preise</h2>
+    <p>Für jedes Problem lesen wir die Spanne für werktags tagsüber, mit Mehrwertsteuer und Anfahrt, bei ADAC, Verbraucherzentralen und einem Preisportal, mit Link und Datum. Wo eine Quelle nur eine Untergrenze nennt (abgeschlossene Tür: „ab 200 Euro“) oder wo wir zwei Angaben zusammensetzen (kleine Klempner-Reparatur: Anfahrt plus eine Stunde), steht das als Schätzung dabei.</p>
+    <h2>2. Der übliche Preis: zwei Mediane</h2>
+    <p>Die untere Grenze ist der Median der veröffentlichten unteren Grenzen, die obere der Median der oberen. Beispiel Toilette: trustlocal 80 bis 250 Euro, ADAC 250 bis 300 Euro, also {$(wc.bas)} bis {$(wc.haut)}. Bei nur einer Quelle ist es ihre Spanne, und die Seite nennt sie.</p>
+    <h2>3. Zuschläge nach Uhrzeit</h2>
+    <p>Werktags 8 bis 18 Uhr: Tagespreis. Abends 18 bis 22 Uhr und samstags: beide Grenzen plus {Math.round((Z.abends.bas - 1) * 100)} Prozent. Nachts 22 bis 8 Uhr, sonn- und feiertags: untere Grenze plus {Math.round((Z.nachts.bas - 1) * 100)}, obere plus {Math.round((Z.nachts.haut - 1) * 100)} Prozent. Grundlage: ADAC und trustlocal nennen 50 bis 100 Prozent, die Verbraucherzentrale hält 50 Prozent nachts für vertretbar und bis 100 Prozent sonn- und feiertags für noch zulässig. Der Zuschlag fällt nur auf Arbeit und Anfahrt, nie auf Material: beim Schließzylinder rechnen wir ihn ohne den Zylinder selbst, nachts also {$(zy.bas)} bis {$(zy.haut)}. Feiertage: die neun bundesweiten; Landesfeiertage zählt der Rechner nicht, wählen Sie dann „Sonntag oder Feiertag“ selbst.</p>
+    <h2>4. Die sieben größten Städte (Berlin, Hamburg, München, Köln, Frankfurt, Stuttgart, Düsseldorf)</h2>
+    <p>Der Regionale Preisindex von IW und BBSR (Kurzbericht 93/2025) misst für 2024 in Berlin, Hamburg, München, Köln, Frankfurt, Stuttgart und Düsseldorf ein Preisniveau rund 11 Prozent über dem Bundesdurchschnitt. Dort multiplizieren wir mit {String(P.zones.top7).replace('.', ',')}, überall sonst mit 1. Beispiel zugefallene Tür tagsüber: {$(tz.bas)} bis {$(tz.haut)} im übrigen Deutschland, {$(tzb.bas)} bis {$(tzb.haut)} in diesen Städten. Eine Schätzung: der Index misst alle Verbraucherpreise, nicht Handwerkerpreise.</p>
+    <h2>5. „Ablehnen über“</h2>
+    <p><strong>Höchster veröffentlichter Preis plus 10 Prozent, mit denselben Faktoren für Uhrzeit und Stadt.</strong> Die 10 Prozent sind unsere Toleranz, damit ein ehrlicher Preis am oberen Rand nicht abgelehnt wird; aufgerundet auf 5 Euro. Kein gesetzlicher Höchstpreis: ein höherer Preis kann begründet sein, muss dann aber begründet werden.</p>
+    <p data-etapes><strong>Schritt für Schritt</strong> (zugefallene Tür, nachts, Top-7-Stadt): {$c(st.max)} (höchster veröffentlichter Preis) + {$c(st.marge)} (10 Prozent) + {$c(st.zuschlag)} (Nachtzuschlag 100 Prozent) + {$c(st.stadt)} (11 Prozent Stadt) = {$c(st.brut)}, aufgerundet {$c(st.seuil)}. Ein Test prüft, dass diese Schritte für jeden Fall den Betrag des Rechners ergeben.</p>
+    <h2>6. Der Wucher-Bereich</h2>
+    <p>Das Landgericht Essen (8. Oktober 2019, 15 S 263/18) hat einen Vertrag für nichtig erklärt, dessen Preis über dem Dreifachen des Durchschnittspreises lag. Wir zeigen deshalb, wer schon bezahlt hat, ab welchem Betrag Gerichte solche Verträge gekippt haben: dreimal die Mitte des üblichen Preises, zum Beispiel {$(tz.wucher)} für eine zugefallene Tür tagsüber. Das ist eine Größenordnung, keine Grenze: jedes Gericht prüft den Einzelfall.</p>
+    <h2>7. Rundung und Tests</h2>
+    <p>Übliche Preise sind auf {$(P.arrondi_eur)} gerundet. Mediane, Zuschläge ohne Material, Stadtfaktor, Schwellen (immer über dem üblichen Preis, immer unter dem Wucher-Bereich), Feiertage und das Urteil an jeder Grenze sind Tests in <code>src/lib/engine/prix.test.ts</code> und <code>src/lib/creneau.test.ts</code>; ein fehlgeschlagener Test blockiert die Veröffentlichung.</p>
+    <h2>Was die Website nicht tut</h2>
+    <ul>
+      <li>Sie nennt keinen Tarif: verbindlich ist nur der Preis, den der Betrieb vorher nennt.</li>
+      <li>Sie kennt Ihre Tür und Ihre Leitung nicht: Sicherheitsschlösser, alte Gussrohre oder schwerer Zugang liegen außerhalb der Spannen.</li>
+      <li>Sie empfiehlt keinen Betrieb und gibt keine Kontaktdaten weiter.</li>
+    </ul>
+    <h2>Alle Probleme, werktags tagsüber</h2>
+    <ul>{rows.map((r) => <li>{PROBLEME[r.id].de}: {$(r.e.bas)} bis {$(r.e.haut)}, ablehnen über {$(r.e.alerte)} ({r.n} {r.n > 1 ? 'Quellen' : 'Quelle'}{r.e.estimation ? ', teilweise geschätzt' : ''})</li>)}</ul>
+    <p>Nachts, zum Vergleich: zugefallene Tür {$(tzn.bas)} bis {$(tzn.haut)}.</p>
+    <h2>Aktualisierung</h2>
+    <p>Die Preise werden mindestens alle sechs Monate neu gelesen. Ein gemeldeter Fehler an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> wird an der Quelle geprüft, korrigiert und zum Test. Siehe die <a href={route('editorial', lang)}>Redaktionsgrundsätze</a>.</p>
+    <h2>Alle Quellen</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label.de}</a></li>)}</ul>
+    <p class="text-sm text-navy-700">Preise gelesen am <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>.</p>
+  </div>
+  ) : (
+  <div class="prose prose-slate max-w-none">
+    <p>Germany has no official fee scale for locksmiths, drain cleaning or plumbers: prices are free. Our calculator therefore does not claim to give “the” price, but what published prices show to be usual, and what no longer is. Every value sits in one file, <code>src/data/params-2026.json</code>, checked on {d(P.retrieved_at)}; no page types a figure by hand.</p>
+    <h2>1. Published prices</h2>
+    <p>For each problem we read the weekday daytime range, with VAT and call-out, published by ADAC, the consumer advice centres and a price portal, with the link and the date. Where a source only gives a lower bound (locked door: “from 200 euros”) or where we combine two figures (small plumbing repair: call-out plus one hour), it is marked as an estimate.</p>
+    <h2>2. The usual price: two medians</h2>
+    <p>The low end is the median of the published low ends, the high end the median of the high ends. Example, toilet: trustlocal 80 to 250 euros, ADAC 250 to 300 euros, hence {$(wc.bas)} to {$(wc.haut)}. With a single source, the range is that source’s and the page names it.</p>
+    <h2>3. Time-of-day surcharges</h2>
+    <p>Weekdays 8 am to 6 pm: daytime price. Evenings 6 to 10 pm and Saturdays: both ends plus {Math.round((Z.abends.bas - 1) * 100)} percent. Nights 10 pm to 8 am, Sundays and public holidays: low end plus {Math.round((Z.nachts.bas - 1) * 100)}, high end plus {Math.round((Z.nachts.haut - 1) * 100)} percent. Basis: ADAC and trustlocal give 50 to 100 percent; the consumer advice centre considers 50 percent at night reasonable and up to 100 percent on Sundays and holidays still acceptable. The surcharge applies only to labour and call-out, never to parts: for a lock cylinder we leave the cylinder itself out, so at night {$(zy.bas)} to {$(zy.haut)}. Holidays: the nine nationwide ones; regional holidays are not detected, so choose “Sunday or public holiday” yourself.</p>
+    <h2>4. The seven largest cities (Berlin, Hamburg, Munich, Cologne, Frankfurt, Stuttgart, Düsseldorf)</h2>
+    <p>The IW/BBSR regional price index (short report 93/2025) finds, for 2024, a price level about 11 percent above the national average in Berlin, Hamburg, Munich, Cologne, Frankfurt, Stuttgart and Düsseldorf. There we multiply by {P.zones.top7}, elsewhere by 1. Example, door pulled shut by day: {$(tz.bas)} to {$(tz.haut)} elsewhere, {$(tzb.bas)} to {$(tzb.haut)} in those cities. An estimate: the index covers all consumer prices, not trade prices.</p>
+    <h2>5. “Refuse above”</h2>
+    <p><strong>The highest published price plus 10 percent, with the same time and city factors.</strong> The 10 percent is our tolerance, so that an honest price at the top of the range is not refused; rounded up to 5 euros. Not a legal cap: a higher price may be justified, but then it must be justified.</p>
+    <p data-etapes><strong>Step by step</strong> (door pulled shut, night, top-7 city): {$c(st.max)} (highest published price) + {$c(st.marge)} (10 percent) + {$c(st.zuschlag)} (100 percent night surcharge) + {$c(st.stadt)} (11 percent city) = {$c(st.brut)}, rounded up {$c(st.seuil)}. A test checks that these steps give the calculator’s amount in every case.</p>
+    <h2>6. The usury range</h2>
+    <p>The Essen regional court (8 October 2019, 15 S 263/18) declared void a contract whose price was more than three times the average price. So for people who have already paid, we show the amount from which courts have struck down such contracts: three times the middle of the usual price, for example {$(tz.wucher)} for a door pulled shut by day. It is an order of magnitude, not a limit: every court looks at the individual case.</p>
+    <h2>7. Rounding and tests</h2>
+    <p>Usual prices are rounded to {$(P.arrondi_eur)}. Medians, surcharges without parts, the city factor, thresholds (always above the usual price, always below the usury range), holidays and the verdict at each boundary are tests in <code>src/lib/engine/prix.test.ts</code> and <code>src/lib/creneau.test.ts</code>; a failing test blocks publication.</p>
+    <h2>What the site does not do</h2>
+    <ul>
+      <li>It gives no rate: only the price the firm states beforehand is binding.</li>
+      <li>It does not know your door or your pipes: security locks, old cast-iron pipes or difficult access fall outside the ranges.</li>
+      <li>It recommends no firm and passes on no contact details.</li>
+    </ul>
+    <h2>Every problem, weekday daytime</h2>
+    <ul>{rows.map((r) => <li>{PROBLEME[r.id].en}: {$(r.e.bas)} to {$(r.e.haut)}, refuse above {$(r.e.alerte)} ({r.n} source{r.n > 1 ? 's' : ''}{r.e.estimation ? ', partly estimated' : ''})</li>)}</ul>
+    <p>At night, for comparison: door pulled shut {$(tzn.bas)} to {$(tzn.haut)}.</p>
+    <h2>Updates</h2>
+    <p>Prices are reread at least every six months. An error reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> is checked against the source, fixed and turned into a test. See the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>All sources</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label.en}</a></li>)}</ul>
+    <p class="text-sm text-navy-700">Prices read on <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>.</p>
+  </div>
+  )}
+</PageLayout>

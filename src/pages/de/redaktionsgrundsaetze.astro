@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'de';
+---
+<PageLayout title={`Redaktionsgrundsätze – ${SITE_NAMES[lang]}`} description="Woher die hier veröffentlichten Notdienst-Preise stammen, wie daraus eine Schätzung wird, wer dafür geradesteht, wie oft sie geprüft werden und was bei einem Fehler passiert." lang={lang} noindex={true} breadcrumbs={[{ label: 'Redaktionsgrundsätze' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Redaktionsgrundsätze und Korrekturen</h1>
+    <p>Eine zu niedrige Spanne lässt einen ehrlichen Preis ablehnen; eine zu hohe deckt Abzocke. Hier steht, woher unsere Zahlen kommen und was wir tun, wenn eine falsch ist.</p>
+    <h2>Verantwortung</h2><p>{AUTHOR_NAME} steht für jede Spanne, jede Schwelle und jede hier zusammengefasste Regel ein. Eine Zahl, die nicht zu ihrer Quelle passt, melden Sie an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Zwei Arten von Quellen, nie vermischt</h2>
+    <ul>
+      <li><strong>Die Regeln</strong> (Wucher, Gesamtpreis, Rechnung, Steuer, Mietrecht) stammen aus den Gesetzestexten auf gesetze-im-internet.de und aus veröffentlichten Urteilen.</li>
+      <li><strong>Die Preise</strong> stammen von ADAC, Verbraucherzentralen und einem Preisportal, weil es keine amtliche Preisliste gibt. Jede Angabe steht mit Link und Lesedatum da; die Website sagt immer, dass es eine Schätzung ist.</li>
+    </ul>
+    <p>Kein Preis stammt aus einem Forum, einer einzelnen Bewertung oder einer Anzeige. Eine Quelle ohne bezifferte Spanne für das Problem wird nicht verwendet.</p>
+    <h2>Kein empfohlener Betrieb</h2><p>Wir bewerten und empfehlen keinen Betrieb, und keiner hat dafür bezahlt, hier zu stehen. Zitierte Quellen stehen wegen ihrer Zahlen hier, nicht als Empfehlung.</p>
+    <h2>Prüfungen vor der Veröffentlichung</h2><p>Mediane, Schwellen, Zuschläge und der Stadtfaktor sind Tests; eine Aktualisierung, die sie nicht besteht, wird blockiert.</p>
+    <h2>Aktualisierung</h2><p>Die Preise werden mindestens alle sechs Monate und bei jeder Änderung einer Quelle neu gelesen; das Lesedatum steht auf jeder Seite.</p>
+    <h2>Umgang mit Fehlern</h2>
+    <ol><li>Prüfung an der Quelle.</li><li>Korrektur der Parameterdatei, neuer Test.</li><li>Neues Datum auf den betroffenen Seiten.</li></ol>
+    <h2>Unabhängigkeit</h2><p>Keine geschäftliche Verbindung zu einem Handwerksbetrieb, einer Vermittlungsplattform oder einem Versicherer. Eine solche Verbindung würde offen genannt.</p>
+    <p>Siehe auch die <a href={route('method', lang)}>Methode</a>. Stand: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

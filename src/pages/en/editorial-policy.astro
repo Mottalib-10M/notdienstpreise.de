@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Editorial policy – ${SITE_NAMES[lang]}`} description="Where the German emergency trade prices published here come from, how they become an estimate, who answers for them, how often they are checked and what happens after an error." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Editorial policy and corrections</h1>
+    <p>A range set too low makes people refuse an honest price; set too high, it covers a rip-off. Here is where our figures come from and what we do when one is wrong.</p>
+    <h2>Responsibility</h2><p>{AUTHOR_NAME} answers for every range, every threshold and every rule summed up here. A figure that does not match its source can be reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Two kinds of source, never mixed</h2>
+    <ul>
+      <li><strong>The rules</strong> (usury, total price, invoices, tax, tenancy) come from the statutes on gesetze-im-internet.de and from published rulings.</li>
+      <li><strong>The prices</strong> come from ADAC, the consumer advice centres and a price portal, because there is no official price list. Each is given with its link and the date it was read; the site always says it is an estimate.</li>
+    </ul>
+    <p>No price comes from a forum, a single review or an advert. A source without a figure for the problem is not used.</p>
+    <h2>No recommended firm</h2><p>We rate and recommend no firm, and none has paid to appear here. Sources are cited for their figures, not as recommendations.</p>
+    <h2>Checks before publication</h2><p>Medians, thresholds, surcharges and the city factor are tests; an update that fails them is blocked.</p>
+    <h2>Update schedule</h2><p>Prices are reread at least every six months and whenever a source changes; the date read is shown on every page.</p>
+    <h2>Handling errors</h2>
+    <ol><li>Check against the source.</li><li>Fix the parameter file, add a test.</li><li>New date on the pages concerned.</li></ol>
+    <h2>Independence</h2><p>No commercial link with any trade firm, booking platform or insurer. Any such link would be stated plainly.</p>
+    <p>See also the <a href={route('method', lang)}>method</a>. Version: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>
